@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canada University Info Portfolio</title>
+<style>
+  :root {
+    --red: #c8102e;
+    --red-dark: #9c0c24;
+    --bg: #f7f5f2;
+    --card: #ffffff;
+    --ink: #1f2430;
+    --muted: #6b7280;
+    --line: #e5e1da;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: #fff;
+    padding: 2.2rem 1rem 1.8rem;
+    text-align: center;
+  }
+  header h1 { font-size: 1.7rem; letter-spacing: .3px; }
+  header h1 .leaf { font-size: 1.5rem; }
+  header p { opacity: .92; margin-top: .35rem; font-size: .95rem; }
+  header a.pdf-link {
+    display: inline-block;
+    margin-top: .9rem;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 999px;
+    padding: .35rem 1rem;
+    font-size: .85rem;
+    text-decoration: none;
+  }
+  header a.pdf-link:hover { background: rgba(255,255,255,.15); }
+
+  .toolbar {
+    max-width: 1100px;
+    margin: -1.1rem auto 0;
+    padding: 0 1rem;
+    display: flex;
+    gap: .6rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .toolbar input, .toolbar select {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: .65rem .9rem;
+    font-size: .95rem;
+    background: var(--card);
+    box-shadow: 0 3px 10px rgba(0,0,0,.08);
+    outline: none;
+  }
+  .toolbar input { flex: 1 1 320px; max-width: 480px; }
+  .toolbar input:focus, .toolbar select:focus { border-color: var(--red); }
+
+  .count {
+    max-width: 1100px;
+    margin: .9rem auto 0;
+    padding: 0 1rem;
+    color: var(--muted);
+    font-size: .85rem;
+  }
+
+  .grid {
+    max-width: 1100px;
+    margin: .6rem auto 3rem;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: .9rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    transition: box-shadow .15s ease, transform .15s ease;
+  }
+  .card:hover { box-shadow: 0 8px 22px rgba(0,0,0,.09); transform: translateY(-2px); }
+  .card .num {
+    font-size: .72rem;
+    color: var(--muted);
+    letter-spacing: .6px;
+    text-transform: uppercase;
+  }
+  .card h2 { font-size: 1.05rem; line-height: 1.3; }
+  .card .city {
+    display: inline-block;
+    background: #fdeef0;
+    color: var(--red-dark);
+    border-radius: 999px;
+    padding: .1rem .65rem;
+    font-size: .78rem;
+    font-weight: 600;
+    width: fit-content;
+  }
+  .row { display: flex; gap: .5rem; font-size: .85rem; }
+  .row .k { color: var(--muted); min-width: 108px; flex-shrink: 0; }
+  .row .v { font-weight: 500; }
+  .details { border-top: 1px dashed var(--line); padding-top: .55rem; display: none; flex-direction: column; gap: .45rem; }
+  .card.open .details { display: flex; }
+  .actions { margin-top: auto; display: flex; gap: .5rem; padding-top: .5rem; }
+  .actions button, .actions a {
+    flex: 1;
+    text-align: center;
+    border-radius: 9px;
+    padding: .5rem .6rem;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .actions button {
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .actions button:hover { border-color: var(--red); color: var(--red); }
+  .actions a {
+    background: var(--red);
+    border: 1px solid var(--red);
+    color: #fff;
+  }
+  .actions a:hover { background: var(--red-dark); }
+  .empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--muted);
+    padding: 3rem 0;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .8rem;
+    padding: 1.5rem 1rem 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span class="leaf">🍁</span> Canada University Info Portfolio</h1>
+  <p>45 Canadian universities &amp; colleges — admission requirements, deposits &amp; application fees</p>
+  <a class="pdf-link" href="SE.%20Canada%20All%20Info%20Portfolio.pdf" target="_blank">📄 Open full PDF (431 pages)</a>
+</header>
+
+<div class="toolbar">
+  <input id="q" type="search" placeholder="Search university or city…  (e.g. Toronto, Waterloo)">
+  <select id="city"><option value="">All cities</option></select>
+  <select id="sort">
+    <option value="sl">Sort: Default</option>
+    <option value="name">Sort: Name A–Z</option>
+    <option value="city">Sort: City A–Z</option>
+  </select>
+</div>
+
+<div class="count" id="count"></div>
+<div class="grid" id="grid"></div>
+
+<footer>
+  Source: “SE. Canada All Info Portfolio” (last edited 11 May 2026) · Values in CAD ·
+  UG / PG values shown as <b>Bachelor | Master’s</b> where they differ.
+</footer>
+
+<script id="data" type="application/json">[{"name":"University of the Fraser Valley","city":"Abbotsford","deposit":"UG: 5,000 / PG: 1,450","fee":"UG: 150 / PG: 250","page":3,"address":"33844 King Road, Abbotsford, BC, Canada","gpa":"65% / GPA 3.5 out of 5 | 80%","lang":"IELTS: 6.5, PTE: 61, Duolingo: 110, TOEFL: 88 | IELTS: 7.0, PTE: 65, Duolingo: 125, TOEFL: 94","gap":"No official limit stated | No official limit stated"},{"name":"Simon Fraser University (FIC)","city":"Burnaby","deposit":"5,000","fee":"125","page":12,"address":"8888 University Dr, Burnaby, BC V5A 1S6","gpa":"70% / GPA 4 out of 5 | 60%","lang":"","gap":"No official limit stated | No official limit stated"},{"name":"ULethbridge International College Calgary","city":"Calgary","deposit":"5,000","fee":"125","page":14,"address":"345 6 Ave SE, Calgary, AB T2G 4V1","gpa":"60% / GPA 3.5 out of 5 | 50% / GPA 3 out of 5","lang":"IELTS: 5.5 (5.0) / TOEFL: 69 / Duo: 95 | IELTS: 5.5 (5.0) / TOEFL: 69 / Duo: 95","gap":"No official limit stated | No official limit stated"},{"name":"University of Prince Edward Island","city":"Charlottetown","deposit":"1,000–3,000","fee":"UG: 50 / PG: 50–75","page":17,"address":"Charlottetown, PE, Canada","gpa":"70% / GPA 4.00 out of 5.00 | 75%","lang":"IELTS: 7.0, TOEFL: 100 (some","gap":""},{"name":"Concordia University of Edmonton","city":"Edmonton","deposit":"2,500","fee":"150","page":20,"address":"7128 Ada Boulevard, Edmonton, Alberta","gpa":"65% / GPA 3.5 out of 5 | 75%","lang":"","gap":"No official limit stated | No official limit stated"},{"name":"University of New Brunswick","city":"Fredericton","deposit":"1,000","fee":"125","page":26,"address":"3 Bailey Dr, Fredericton, NB, Canada","gpa":"75% / GPA 4 out of 5 | 75%","lang":"IELTS: 6.5 (No band < 6.0), TOEFL: 85, PTE: | IELTS: 7.0 (No band < 6.5), TOEFL: 94, PTE:","gap":"No official limit stated | No official limit stated"},{"name":"Thompson Rivers University","city":"Kamloops","deposit":"13,000","fee":"100","page":43,"address":"805 TRU Way, Kamloops, BC V2C 0C8, Canada","gpa":"67% / GPA 3.5 out of 5 | GPA 2.50 / 4.33","lang":"IELTS: 6.5 (no band < 6.0), PTE: 58, Duolingo: | IELTS: 6.5 (no band < 6.0), PTE: 58, Duolingo:","gap":"No official limit stated | No official limit stated"},{"name":"St. Lawrence College","city":"Kingston","deposit":"2,350","fee":"100","page":50,"address":"100 Portsmouth Ave, Kingston, ON K7L 5A6","gpa":"75% / GPA 4 out of 5 | 65%","lang":"IELTS: 6.5, PTE: 60, TOEFL: 83, Duolingo: 120 | IELTS: 6.5, PTE: 60, TOEFL: 83, Duolingo: 120","gap":"No official limit stated | No official limit stated"},{"name":"Lakehead University","city":"Thunder Bay","deposit":"1,000","fee":"UG: 135 / PG: 125","page":61,"address":"955 Oliver Rd, Thunder Bay, ON P7B 5E1","gpa":"70% / GPA 4 out of 5 | 70%","lang":"IELTS: 6.5, TOEFL: 80, PTE: 58, | IELTS: 6.5, TOEFL: 80, PTE: 58,","gap":"No official limit stated | No official limit stated"},{"name":"University of Lethbridge","city":"Lethbridge","deposit":"5,000","fee":"150","page":72,"address":"4401 University Dr W, Lethbridge, AB T1K 3M4","gpa":"70% / GPA 4 out of 5 | GPA 3.00 (last 20)","lang":"IELTS: 6.0 (6.0), TOEFL: 80, PTE: 54,","gap":"No official limit stated | No official limit stated"},{"name":"Fleming College","city":"Lindsay","deposit":"2,000","fee":"100","page":99,"address":"200 Albert St S, Lindsay, ON K9V 5E6","gpa":"60% / GPA 3.5 out of 5 | 60%","lang":"IELTS: 6.0 (5.5), TOEFL: 80 (20), PTE: 46, | IELTS: 6.5 (6.0), TOEFL: 88 (22), PTE: 56,","gap":"No official limit stated | No official limit stated"},{"name":"Capilano University","city":"North Vancouver","deposit":"5,000","fee":"135","page":107,"address":"2055 Purcell Way, North Vancouver, BC","gpa":"60% / GPA 3.5 out of 5 | 60%","lang":"IELTS: 6.5 (6.0), PTE: 59, DUO: 125 | IELTS: 6.5 (6.0), TOEFL: 83, DUO: 125","gap":"No official limit stated | No official limit stated"},{"name":"Western University","city":"London (ON)","deposit":"UG: 2,500 / PG: 2,000","fee":"UG: 156 / PG: 125","page":113,"address":"London, Ontario, Canada","gpa":"75% / GPA 4 out of 5 | 80%","lang":"IELTS: 6.5 (6.0), TOEFL: 83, DUOLINGO: | IELTS: 7.0, TOEFL: 100, DUOLINGO:","gap":"No official limit stated | No official limit stated"},{"name":"Wilfrid Laurier University","city":"Waterloo","deposit":"2,000","fee":"UG: 100 / PG: 125","page":141,"address":"Waterloo, Ontario, Canada","gpa":"70% / GPA 4 out of 5 | 78% | 82%","lang":"IELTS: 6.5 (6.0), TOEFL: 83, | IELTS: 7.0 (6.5), TOEFL: 100, | IELTS: 7.0 (6.5), TOEFL: 100,","gap":"No official limit stated | No official limit stated | No official limit stated"},{"name":"Ontario Tech University","city":"Oshawa","deposit":"2,000","fee":"UG: 156 / PG: 110","page":146,"address":"Oshawa, ON, Canada","gpa":"75% / GPA 4 out of 5 | GPA 3.00 (B average)","lang":"IELTS: 6.5, PTE: 58, DUOLINGO: 110 | IELTS: 7.0, PTE: 65, DUOLINGO: 120","gap":"No official limit stated | No official limit stated"},{"name":"Carleton University","city":"Ottawa","deposit":"4,000","fee":"UG: 100 / PG: 120","page":153,"address":"1125 Colonel By Dr, Ottawa, ON","gpa":"75% / GPA 4 out of 5 | 75% | 80%","lang":"IELTS: 6.5 (6.0), TOEFL: 86, | IELTS: 6.5 (6.0), TOEFL: 86, | IELTS: 6.5 (6.0), TOEFL: 86,","gap":"No official limit stated | No official limit stated | No official limit stated"},{"name":"Trent University","city":"Peterborough","deposit":"2,500","fee":"UG: 90 / PG: 125","page":161,"address":"1600 West Bank Dr, Peterborough, ON","gpa":"70% / GPA 4 out of 5 | 77%","lang":"IELTS: 6.5 (6.0), TOEFL: 86, PTE: 59","gap":"No official limit stated | No official limit stated"},{"name":"University of Regina","city":"Regina","deposit":"1,000","fee":"UG: 100 / PG: 125","page":173,"address":"Regina, SK, Canada","gpa":"70% / GPA 4 out of 5 | 70%","lang":"IELTS: 6.5 (6.0), PTE: 59","gap":"No official limit stated | No official limit stated"},{"name":"Toronto Metropolitan University","city":"Toronto","deposit":"2,000","fee":"250","page":184,"address":"350 Victoria St, Toronto, ON M5B 2K3, Canada","gpa":"70% / GPA 4 out of 5 | –","lang":"IELTS: 6.5, TOEFL: 92, PTE: 60, Duolingo: 120 | –","gap":"No official limit stated | –"},{"name":"Seneca College","city":"Toronto","deposit":"4,000–8,000","fee":"90","page":189,"address":"Newnham Campus, 1750 Finch Ave. E, Toronto, ON","gpa":"70% / GPA 4 out of 5 | 65%","lang":"","gap":"No official limit stated | No official limit stated"},{"name":"York University","city":"Toronto","deposit":"2,000","fee":"UG: 140 / PG: 130","page":199,"address":"4700 Keele St, Toronto, ON M3J 1P3","gpa":"75% / GPA 4 out of 5 | GPA 3.30","lang":"IELTS: 6.5, PTE: 60, Duolingo: 120, TOEFL: 88 | IELTS: 7.0, PTE: 67, Duolingo: 130, TOEFL: 94","gap":"No official limit stated | No official limit stated"},{"name":"Toronto Metropolitan University International College","city":"Toronto","deposit":"5,000","fee":"100","page":210,"address":"350 Victoria St, Toronto, ON M5B 2K3, Canada","gpa":"65% / GPA 3.5 out of 5 | 55%","lang":"IELTS: 5.5 (5.0), TOEFL: 69, PTE: 50,","gap":"No official limit stated | No official limit stated"},{"name":"Royal Roads University","city":"Victoria","deposit":"5,000","fee":"139.43","page":216,"address":"","gpa":"GPA 3.00 / 4.33 (B) | GPA 3.00 / 4.33 (B)","lang":"IELTS: 6.5, PTE: 60, Duolingo: 115, TOEFL: 88 | IELTS: 6.5, PTE: 60, Duolingo: 115, TOEFL: 88","gap":"No official limit stated | No official limit stated"},{"name":"University of Victoria","city":"Victoria","deposit":"UG: 5,000 / PG: 2,000","fee":"UG: 177 / PG: 183","page":224,"address":"3800 Finnerty Rd, Victoria, BC","gpa":"80% / GPA 5 out of 5 | 80%","lang":"","gap":"No official limit stated | No official limit stated"},{"name":"Wilfrid Laurier International College","city":"Waterloo","deposit":"5,000","fee":"115","page":234,"address":"75 University Ave. W, Waterloo, ON N2L 3C5","gpa":"65% / GPA 3.5 out of 5 | Grade 11 / GCSE 3xD","lang":"IELTS: 6.5 (6.0), PTE: 59, Duo: 120 | IELTS: 5.5 (5.0), PTE: 46, Duo: 95","gap":"No official limit stated | No official limit stated"},{"name":"University of Winnipeg","city":"Winnipeg","deposit":"2,000","fee":"120","page":237,"address":"515 Portage Ave, Winnipeg, MB R3B 2E9, Canada","gpa":"70% / GPA 4 out of 5 | GPA 3.00 / 4.50","lang":"IELTS: 6.5, PTE: 58, Duolingo: 120, TOEFL: 86 | IELTS: 6.5, PTE: 61, Duolingo: 120, TOEFL: 86","gap":"No official limit stated | No official limit stated"},{"name":"University of Manitoba","city":"Winnipeg","deposit":"N/A","fee":"120","page":245,"address":"66 Chancellors Circle, Winnipeg, MB R3T 2N2","gpa":"70% / GPA 4 out of 5 | GPA 3.0 / 4.5","lang":"IELTS: 6.5, TOEFL: 86, PTE: 58, | IELTS: 6.5, TOEFL: 86, PTE: 61,","gap":"No official limit stated | No official limit stated"},{"name":"International College of Manitoba (ICM)","city":"Winnipeg","deposit":"5,000","fee":"125","page":258,"address":"188 Dafoe Rd W, Winnipeg, MB R3T 2N2","gpa":"60% / GPA 3.5 out of 5 | 60%","lang":"","gap":"No official limit stated | No official limit stated"},{"name":"University of Windsor","city":"Windsor","deposit":"4,000","fee":"UG: 156 / PG: 125","page":263,"address":"Windsor, ON, Canada","gpa":"70% / GPA 4 out of 5 | 70%","lang":"IELTS: 6.5 (min. 6.0), TOEFL: 92","gap":"No official limit stated | No official limit stated"},{"name":"University of Waterloo","city":"Waterloo","deposit":"UG: 5,000 / PG: 3,000","fee":"UG: 176 / PG: 125","page":270,"address":"200 University Ave W, Waterloo, ON, Canada","gpa":"80% / GPA 5 out of 5 | 78%","lang":"IELTS: 6.5, TOEFL: 90, Duolingo: 120 | IELTS: 7.0, TOEFL: 90, PTE: 63","gap":"No official limit stated | No official limit stated"},{"name":"University of Saskatchewan","city":"Saskatoon","deposit":"3,000","fee":"90","page":279,"address":"Saskatoon, SK, Canada","gpa":"70% / GPA 4 out of 5 | 70%","lang":"IELTS: 6.5, TOEFL: 86, PTE: 63, DET: 115 | IELTS: 6.5, TOEFL: 86, PTE: 63, DET: 120","gap":"No official limit stated | No official limit stated"},{"name":"University of Ottawa","city":"Ottawa","deposit":"5,000","fee":"110","page":289,"address":"75 Laurier Ave E, Ottawa, ON K1N 6N5, Canada","gpa":"75% / GPA 4 out of 5 | 75%","lang":"","gap":"No official limit stated | No official limit stated"},{"name":"University of Northern British Columbia","city":"Prince George","deposit":"9,000","fee":"153","page":323,"address":"3333 University Way, Prince George, BC V2N 4Z9, Canada","gpa":"65% / GPA 3.5 out of 5 | 75%","lang":"","gap":"No official limit stated | No official limit stated"},{"name":"University of Guelph","city":"Guelph","deposit":"2,000","fee":"185","page":333,"address":"50 Stone Rd E, Guelph, ON N1G 2W1, Canada","gpa":"75% / GPA 4 out of 5 | 75%","lang":"IELTS: 6.5 (6.0), TOEFL: 89 (21), PTE: 60","gap":"No official limit stated | No official limit stated"},{"name":"St. Thomas University","city":"Fredericton","deposit":"4,000","fee":"55","page":345,"address":"Fredericton, NB, Canada","gpa":"70% / GPA 4 out of 5 | 70%","lang":"IELTS: 6.5, TOEFL: 80-100, Duolingo: 110-125 | IELTS: 7.0, TOEFL: 100","gap":"No official limit stated | No official limit stated"},{"name":"St. Francis Xavier University","city":"Antigonish","deposit":"2,500","fee":"100","page":349,"address":"2329 Notre Dame Ave, Antigonish, NS B2G 2W5, Canada","gpa":"70% / GPA 4 out of 5 | 70%","lang":"","gap":"No official limit stated | No official limit stated"},{"name":"Nipissing University","city":"North Bay","deposit":"2,000","fee":"156","page":359,"address":"100 College Dr, North Bay, ON P1B 8L7, Canada","gpa":"70% / GPA 4 out of 5 | 70%","lang":"","gap":"No official limit stated | No official limit stated"},{"name":"Mount Saint Vincent University","city":"Halifax","deposit":"3,000","fee":"UG: 80 / PG: 90","page":366,"address":"Halifax, NS, Canada","gpa":"70% / GPA 4 out of 5 | CGPA 3.00","lang":"","gap":"No official limit stated | No official limit stated"},{"name":"Mount Allison University","city":"Sackville","deposit":"2,500","fee":"50","page":373,"address":"62 York St, Sackville, NB E4L 1E4, Canada","gpa":"75% / GPA 4 out of 5 | 75%","lang":"Same as UG (6.5 IELTS)","gap":"No official limit stated | No official limit stated"},{"name":"Memorial University of Newfoundland","city":"St. John's","deposit":"2,000","fee":"120","page":381,"address":"St. John's, NL, Canada","gpa":"70% / GPA 4 out of 5 | 75%","lang":"IELTS: 6.5, TOEFL: 79, PTE: 58, Duolingo: 115 | IELTS: 7.0, TOEFL: 92","gap":"No official limit stated | No official limit stated"},{"name":"Laurentian University","city":"Sudbury","deposit":"5,000","fee":"100","page":407,"address":"Sudbury, ON, Canada","gpa":"70% / GPA 4 out of 5 | 75%","lang":"IELTS: 6.5 (6.0), PTE: 60, Duolingo: 125 | IELTS: 6.5 (6.0), PTE: 60","gap":"No official limit stated | No official limit stated"},{"name":"Cape Breton University","city":"Sydney","deposit":"5,000","fee":"103","page":411,"address":"Sydney, NS, Canada","gpa":"65% / GPA 3.5 out of 5 | 75%","lang":"IELTS: 6.5 (6.0), TOEFL: 80, Duolingo: 115 | IELTS: 6.5 (6.0), Duolingo: 120, TOEFL: 80","gap":""},{"name":"Brock University","city":"St. Catharines","deposit":"4,000","fee":"UG: 130 / PG: 110","page":415,"address":"St. Catharines, ON, Canada","gpa":"70% / GPA 4 out of 5 | 75%","lang":"IELTS: 6.5 (6.0), TOEFL: 88, PTE: 58 | IELTS: 6.5 (6.0), TOEFL: 88, PTE: 58","gap":""},{"name":"Algoma University","city":"Sault Ste. Marie","deposit":"2,000","fee":"125","page":421,"address":"Sault Ste. Marie, ON","gpa":"70% / GPA 4 out of 5 | 65%","lang":"IELTS: 6.0 (6.0), PTE: 60 | IELTS: 6.0 (6.0), PTE: 60","gap":""},{"name":"Acadia University","city":"Wolfville","deposit":"5,000","fee":"UG: 40 / PG: 50","page":426,"address":"Wolfville, NS, Canada","gpa":"70% / GPA 4 out of 5 | CGPA 3.00 / 4.0","lang":"IELTS: 6.5 (6.0), TOEFL: 90 (20) | IELTS: 7.0 (6.5), TOEFL: 93 (22)","gap":""}]</script>
+<script>
+const unis = JSON.parse(document.getElementById('data').textContent)
+  .map((u, i) => ({ ...u, sl: i + 1 }));
+const PDF = 'SE.%20Canada%20All%20Info%20Portfolio.pdf';
+
+const $q = document.getElementById('q');
+const $city = document.getElementById('city');
+const $sort = document.getElementById('sort');
+const $grid = document.getElementById('grid');
+const $count = document.getElementById('count');
+
+[...new Set(unis.map(u => u.city))].sort().forEach(c => {
+  const o = document.createElement('option');
+  o.value = o.textContent = c;
+  $city.appendChild(o);
+});
+
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function row(k, v) {
+  return v ? `<div class="row"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>` : '';
+}
+
+function render() {
+  const q = $q.value.trim().toLowerCase();
+  const city = $city.value;
+  let list = unis.filter(u =>
+    (!city || u.city === city) &&
+    (!q || (u.name + ' ' + u.city + ' ' + u.address).toLowerCase().includes(q))
+  );
+  const s = $sort.value;
+  if (s === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+  else if (s === 'city') list.sort((a, b) => a.city.localeCompare(b.city) || a.name.localeCompare(b.name));
+  else list.sort((a, b) => a.sl - b.sl);
+
+  $count.textContent = `${list.length} of ${unis.length} institutions`;
+  $grid.innerHTML = list.map(u => `
+    <div class="card" id="u${u.sl}">
+      <div class="num">#${u.sl}</div>
+      <h2>${esc(u.name)}</h2>
+      <span class="city">📍 ${esc(u.city)}</span>
+      ${row('Deposit', u.deposit === 'N/A' ? 'N/A' : 'CAD ' + u.deposit)}
+      ${row('App. fee', 'CAD ' + u.fee)}
+      <div class="details">
+        ${row('Address', u.address)}
+        ${row('GPA / CGPA', u.gpa)}
+        ${row('English', u.lang)}
+        ${row('Study gap', u.gap)}
+      </div>
+      <div class="actions">
+        <button onclick="this.closest('.card').classList.toggle('open');this.textContent=this.closest('.card').classList.contains('open')?'Hide details':'Details'">Details</button>
+        <a href="${PDF}#page=${u.page}" target="_blank">Full info (PDF p.${u.page})</a>
+      </div>
+    </div>`).join('') || '<div class="empty">No universities match your search.</div>';
+}
+
+$q.addEventListener('input', render);
+$city.addEventListener('change', render);
+$sort.addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
